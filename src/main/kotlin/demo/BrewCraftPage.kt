@@ -196,40 +196,43 @@ private fun RcRowScope.avatar(scale: ScreenScale) {
 /** Each chip switches [StateLayout] to the variant where that chip is selected. */
 private fun RcColumnScope.categoryChips(scale: ScreenScale) {
     val selected = remoteNamedInteger("brewcraft_category", 0)
-    StateLayout(selected, Modifier.fillMaxWidth()) {
-        Categories.indices.forEach { selectedIndex ->
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll()
-                    .padding(top = scale.px(12f), bottom = scale.px(4f)),
-                vertical = RcVerticalPositioning.Center,
-            ) {
-                Spacer(Modifier.width(scale.dp(16f)))
-                Categories.forEachIndexed { index, label ->
-                    val isSelected = index == selectedIndex
-                    Box(
-                        modifier = Modifier
-                            .clip(rounded(scale.px(20f)))
-                            .background(if (isSelected) BrewColors.primary else BrewColors.chip)
-                            .onClick { setValue(selected, index) }
-                            .padding(
-                                start = scale.px(16f),
-                                end = scale.px(16f),
-                                top = scale.px(9f),
-                                bottom = scale.px(9f),
-                            ),
-                    ) {
-                        Text(
-                            text = label,
-                            color = if (isSelected) BrewColors.white else BrewColors.ink,
-                            fontSize = scale.sp(13f),
-                            fontWeight = RcFontWeight.Medium,
-                        )
+    Box(
+        Modifier.fillMaxWidth().padding(top = scale.px(12f), bottom = scale.px(4f))
+    ) {
+        StateLayout(selected, modifier = Modifier.fillMaxWidth()) {
+            Categories.indices.forEach { selectedIndex ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(),
+                    vertical = RcVerticalPositioning.Center,
+                ) {
+                    Spacer(Modifier.width(scale.dp(16f)))
+                    Categories.forEachIndexed { index, label ->
+                        val isSelected = index == selectedIndex
+                        Box(
+                            modifier = Modifier
+                                .clip(rounded(scale.px(20f)))
+                                .background(if (isSelected) BrewColors.primary else BrewColors.chip)
+                                .onClick { setValue(selected, index) }
+                                .padding(
+                                    start = scale.px(16f),
+                                    end = scale.px(16f),
+                                    top = scale.px(9f),
+                                    bottom = scale.px(9f),
+                                ),
+                        ) {
+                            Text(
+                                text = label,
+                                color = if (isSelected) BrewColors.white else BrewColors.ink,
+                                fontSize = scale.sp(13f),
+                                fontWeight = RcFontWeight.Medium,
+                            )
+                        }
+                        Spacer(Modifier.width(scale.dp(8f)))
                     }
                     Spacer(Modifier.width(scale.dp(8f)))
                 }
-                Spacer(Modifier.width(scale.dp(8f)))
             }
         }
     }
