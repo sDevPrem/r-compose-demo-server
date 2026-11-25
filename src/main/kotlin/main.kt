@@ -27,7 +27,6 @@ import com.sdevprem.common.remoteBitmapUrlWithBounds
 import com.sdevprem.demo.brewCraftPage
 import com.sdevprem.demo.clock
 import com.sdevprem.demo.counter
-import com.sdevprem.demo.expandableCard
 import com.sdevprem.demo.festivePage
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
@@ -56,7 +55,7 @@ private val remoteComposeCatalogue = listOf(
     RemoteComposeCatalogueItem(route = "/brewcraft", content = ::brewCraftPage),
     RemoteComposeCatalogueItem(route = "/clock", content = ::clock),
     RemoteComposeCatalogueItem(route = "/counter", content = ::counter),
-    RemoteComposeCatalogueItem(route = "/expandable-card", content = ::expandableCard),
+//    RemoteComposeCatalogueItem(route = "/expandable-card", content = ::expandableCard),
 )
 
 fun main(args: Array<String>) {

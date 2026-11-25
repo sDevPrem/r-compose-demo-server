@@ -74,3 +74,9 @@ class ScreenScale(val widthPx: Int, density: Float) {
     fun dp(value: Float): RcDp = (value * pixelsPerDesignUnit).rdp
     fun sp(value: Float): RcSp = (value * pixelsPerDesignUnit).rsp
 }
+
+fun ScreenScale.px(value: Float): Float = dp(value).value
+
+/** Width available to content that has [horizontalPaddingDp] on both sides. */
+fun ScreenScale.contentWidthPx(horizontalPaddingDp: Float): Float =
+    widthPx - 2 * px(horizontalPaddingDp)
