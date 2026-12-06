@@ -10,6 +10,9 @@ import androidx.compose.remote.creation.dsl.setStrokeCap
 import androidx.compose.remote.creation.dsl.setStyle
 import com.sdevprem.common.prepareDoc
 
+/**
+ * Source: https://github.com/deanalvero/remotecomposeplayer-cmp
+ */
 fun clock(width: Int, height: Int, density: Float) =
     prepareDoc(width, height, density) {
         clock()
