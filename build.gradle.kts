@@ -30,5 +30,7 @@ dependencies {
     implementation("androidx.compose.remote:remote-creation-core:1.0.0-alpha20")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
     implementation("androidx.compose.remote:remote-creation-jvm:1.0.0-alpha20")
+
+    implementation("com.google.code.gson:gson:2.11.0")
 //    implementation("androidx.compose.remote:remote-creation-compose:1.0.0-alpha20")
 }

@@ -2,6 +2,9 @@ package com.sdevprem.demo
 
 import androidx.compose.remote.creation.dsl.*
 import androidx.compose.remote.creation.modifiers.RoundedRectShape
+import com.google.gson.Gson
+import com.google.gson.GsonBuilder
+import com.sdevprem.common.Action
 import com.sdevprem.common.ScreenScale
 import com.sdevprem.common.contentWidthPx
 import com.sdevprem.common.drawBellIcon
@@ -809,13 +812,18 @@ private fun RcRowScope.videoTile(
     widthPx: Float,
     heightPx: Float,
 ) {
-    val metadata = remoteText("Play: $title")
+    val metaData = remoteText(Gson().toJson(
+        Action(
+            name = "youtube",
+            data = "https://www.youtube.com/watch?v=csh2Opo_wjE"
+        )
+    ))
     Box(
         modifier = Modifier
             .width(widthPx)
             .height(heightPx)
             .clip(rounded(scale.px(12f)))
-            .onClick { hostAction(actionId, metadata) },
+            .onClick { hostAction(actionId, metaData) },
     ) {
         Image(
             remoteBitmapUrlWithBounds(imageUrl, BrewImages.VideoW, BrewImages.VideoH),
