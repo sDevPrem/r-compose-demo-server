@@ -15,6 +15,7 @@ import com.sdevprem.common.drawProfileIcon
 import com.sdevprem.common.drawSearchIcon
 import com.sdevprem.common.drawTagIcon
 import com.sdevprem.common.drawUtensilsIcon
+import com.sdevprem.common.fill
 import com.sdevprem.common.prepareDoc
 import com.sdevprem.common.px
 import com.sdevprem.common.remoteBitmapUrlWithBounds
@@ -344,13 +345,7 @@ private fun RcColumnScope.reservationCountdown(scale: ScreenScale, closesAtMilli
             .padding(top = scale.px(12f), bottom = scale.px(12f)),
         horizontal = RcHorizontalPositioning.Center,
     ) {
-        // TimeAttribute is a paint operation (it also schedules a repaint every second), so it
-        // has to live in drawn content. A 1px canvas keeps it in the paint pass.
-        val closesAt = remoteLong(closesAtMillis)
-        var secondsFromNow: RcFloat? = null
-        Canvas(Modifier.size(1f)) {
-            secondsFromNow = timeAttribute(closesAt, RcTimeAttr.TimeFromNowSec)
-        }
+        val secondsFromNow: RcFloat =  86399f - (continuousSeconds() % 86400f)
         val remaining = max(floor(secondsFromNow!!), 0f)
         val days = floor(remaining / 86_400f)
         val hours = floor((remaining % 86_400f) / 3_600f)
@@ -700,6 +695,7 @@ private fun RcRowScope.quantityControl(
     // Expressions are emitted once here and evaluated by the player at tap time.
     val increment = (quantity + 1).min(MaxQuantity)
     val decrement = (quantity - 1).max(0)
+
     // Component visibility is an integer: 0 = GONE, 1 = VISIBLE. Both controls stay in the Row
     // and the player toggles them as the quantity changes.
     val stepperVisibility = quantity.min(1)
@@ -730,7 +726,7 @@ private fun RcRowScope.quantityControl(
     Row(
         modifier = Modifier
             .visibility(stepperVisibility)
-            .width(scale.dp(100f))
+            .fillMaxWidth()
             .height(height)
             .clip(rounded(height / 2f))
             .background(BrewColors.primary),
@@ -777,7 +773,7 @@ private fun RcRowScope.stepperButton(
         horizontal = RcHorizontalPositioning.Center,
         vertical = RcVerticalPositioning.Center,
     ) {
-        icon(scale, 12f, drawIcon)
+        icon(scale, 12f, draw = drawIcon)
     }
 }
 
@@ -826,34 +822,39 @@ private fun RcRowScope.videoTile(
             modifier = Modifier.fillMaxSize(),
             contentScale = RcContentScale.Crop,
         )
-        // Bottom scrim so the white caption stays readable on any frame.
-        Canvas(Modifier.fillMaxSize()) {
-            val scrimTop = heightPx * 0.5f
-            applyPaint {
-                setStyle(RcPaintStyle.Fill)
-                setLinearGradient(
-                    0f, scrimTop, 0f, heightPx,
-                    intArrayOf(0x00000000, 0xB3000000.toInt()),
-                    floatArrayOf(0f, 1f),
-                    0,
-                )
-            }
-            drawRect(0f, scrimTop, widthPx, heightPx)
+        Box(
+            horizontal = RcHorizontalPositioning.End,
+            vertical = RcVerticalPositioning.Top,
+            modifier = Modifier
+                .fillMaxWidth()
+                .wrapContentHeight()
+                .padding(scale.px(8f))
+        ) {
+            icon(scale, 22f) { s -> drawPlayBadge(s, BrewColors.ink) }
         }
-        Column(Modifier.fillMaxSize().padding(scale.px(8f))) {
-            Row(Modifier.fillMaxWidth(), horizontal = RcRowHorizontalPositioning.End) {
-                icon(scale, 22f) { s -> drawPlayBadge(s, BrewColors.ink) }
+            Box(
+                modifier = Modifier
+                    .fillMaxSize(),
+                vertical = RcVerticalPositioning.Bottom
+            ) {
+                Box(
+                     Modifier
+                        .wrapContentHeight()
+                         .fillMaxWidth()
+                        .background(0xb3000000)
+                        .padding(scale.px(8f))
+                ) {
+
+                    Text(
+                        text = title,
+                        color = BrewColors.white,
+                        fontSize = scale.sp(11f),
+                        fontWeight = RcFontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = RcTextOverflow.Ellipsis,
+                    )
+                }
             }
-            Spacer(Modifier.weight(1f))
-            Text(
-                text = title,
-                color = BrewColors.white,
-                fontSize = scale.sp(11f),
-                fontWeight = RcFontWeight.SemiBold,
-                maxLines = 1,
-                overflow = RcTextOverflow.Ellipsis,
-            )
-        }
     }
 }
 
