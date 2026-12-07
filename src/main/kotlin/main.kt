@@ -55,7 +55,6 @@ private val remoteComposeCatalogue = listOf(
     RemoteComposeCatalogueItem(route = "/brewcraft", content = ::brewCraftPage),
     RemoteComposeCatalogueItem(route = "/clock", content = ::clock),
     RemoteComposeCatalogueItem(route = "/counter", content = ::counter),
-//    RemoteComposeCatalogueItem(route = "/expandable-card", content = ::expandableCard),
 )
 
 fun main(args: Array<String>) {
